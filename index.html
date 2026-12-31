@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>خطتك لـ 2027</title>
+<meta name="description" content="7 أسئلة، وتطلع لك خطتك باسمك. هدية من مصطفى @itsmustafa.al">
+<meta property="og:title" content="خطتك لـ 2027">
+<meta property="og:description" content="7 أسئلة، وتطلع لك خطتك باسمك.">
+<meta name="theme-color" content="#0D0F12">
+<style>
+@font-face{font-family:Readex;src:url(ReadexPro.woff) format("woff");font-weight:160 700;font-display:swap}
+:root{color-scheme:dark;--bg:#0D0F12;--ink:#F4F4F1;--lime:#B7FF2A;--dim:#9BA0A6;--line:#30353C;--p:0%}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Readex,Tahoma,sans-serif;overflow-x:clip}
+main{max-width:520px;min-height:100vh;min-height:100svh;margin:auto;padding:max(20px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
+[hidden]{display:none!important}
+.year{direction:ltr;text-align:center;font-weight:700;line-height:1;letter-spacing:-.05em;font-size:min(39vw,204px);margin:0 0 12px;color:transparent;background:linear-gradient(0deg,var(--lime) var(--p),#24282E var(--p));-webkit-background-clip:text;background-clip:text}
+.asking .year{font-size:min(26vw,136px)}
+h1,h2{font-weight:700;line-height:1.35;margin:0;text-wrap:balance}
+h1{font-size:34px}h2{font-size:27px}h2:focus{outline:0}
+p{margin:10px 0 0}.dim{color:var(--dim);font-size:15px}
+section{display:flex;flex-direction:column;flex:1}
+#intro{justify-content:center}
+button,.link{font:600 18px/1.4 Readex,Tahoma,sans-serif;min-height:56px;border-radius:14px;border:0;padding:12px 18px;cursor:pointer;text-align:center;text-decoration:none;display:block;width:100%;touch-action:manipulation}
+.go{background:var(--lime);color:#0D0F12}
+.alt{background:#24282E;color:var(--ink)}
+.quiet{background:none;color:var(--dim);font-size:15px;font-weight:400;min-height:44px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#intro .go{margin-top:28px}
+#opts{display:grid;gap:10px;margin-top:22px}
+#opts button{background:none;border:1.5px solid var(--line);color:var(--ink);text-align:start;font-weight:400}
+#opts button[aria-pressed=true]{border-color:var(--lime);color:var(--lime);font-weight:600}
+@media(hover:hover){#opts button:hover{border-color:var(--ink)}}
+input,textarea{width:100%;margin-top:22px;padding:14px 16px;font:400 18px/1.6 Readex,Tahoma,sans-serif;color:var(--ink);background:#171A1F;border:1.5px solid var(--line);border-radius:14px}
+#next{margin-top:14px}#back{margin-top:auto;padding-top:20px}
+#card{display:block;width:100%;height:auto;border-radius:18px;margin:20px 0 10px;border:1px solid var(--line)}
+.row{display:grid;gap:10px;margin-top:14px}
+.block{margin-top:44px}
+#prompt{font-size:15px;height:210px;margin-top:16px}
+ol{margin:14px 0 0;padding-inline-start:24px}li{margin-top:6px}
+footer{margin-top:44px;text-align:center}footer a{color:var(--lime)}
+@media(prefers-reduced-motion:no-preference){#ask.in>*{animation:in .28s ease-out both}@keyframes in{from{opacity:0;transform:translateY(10px)}}}
+</style>
+</head>
+<body>
+<main id="app">
+<div class="year" aria-hidden="true">2027</div>
+
+<section id="intro">
+<h1>خطتك للسنة الجاية، باسمك أنت</h1>
+<p>جاوب على 7 أسئلة سريعة، وتطلع لك بطاقة فيها هدفك وأول خطوة، ومعها أمر جاهز يسوي لك خطة السنة كلها.</p>
+<button class="go" id="start">يلا نبدأ</button>
+<p class="dim">أجوبتك تبقى على جهازك، وما أحد يشوفها. حتى أنا.</p>
+</section>
+
+<section id="ask" hidden>
+<p class="dim" id="count" style="margin:0 0 4px"></p>
+<h2 id="q" tabindex="-1"></h2>
+<div id="opts"></div>
+<div id="textbox"></div>
+<button class="go" id="next" hidden>التالي</button>
+<button class="quiet" id="back">رجوع</button>
+</section>
+
+<section id="done" hidden>
+<h2 id="hello" tabindex="-1"></h2>
+<p id="empathy"></p>
+<img id="card" alt="">
+<p class="dim" style="margin:0">عشان تحفظها: اضغط مطوّل على الصورة، أو خذ سكرين شوت.</p>
+<div class="row"><button class="go" id="share">شارك البطاقة</button></div>
+
+<div class="block">
+<h2>قاعدتك لهذي السنة</h2>
+<p id="rule"></p>
+</div>
+
+<div class="block">
+<h2>الآن خلّ ChatGPT يكمّل الخطة</h2>
+<ol><li>انسخ الأمر، فيه كل أجوبتك.</li><li>الصقه في ChatGPT أو كلود، المجاني يكفي.</li><li>راح يسألك 3 أسئلة، وبعدها يعطيك خطتك شهر بشهر.</li></ol>
+<textarea id="prompt" readonly aria-label="الأمر الجاهز"></textarea>
+<div class="row"><button class="go" id="copy">انسخ الأمر</button>
+<a class="link alt" href="https://chatgpt.com/" target="_blank" rel="noopener">افتح ChatGPT</a></div>
+</div>
+
+<footer><p>هدية الـ 100 ألف من مصطفى<br><a href="https://www.instagram.com/itsmustafa.al/" dir="ltr">@itsmustafa.al</a></p>
+<button class="quiet" id="again">ابدأ من جديد</button></footer>
+</section>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+// كل خيار: [النص بالصفحة, النص بالأمر, نص النتيجة]
+const Q=[
+ {k:'name',q:'ما اسمك؟',text:1,max:24,ph:'اسمك الأول'},
+ {k:'tired',q:'ما أكثر شي تعبك في 2026؟',o:[
+  ['الفلوس','الوضع المالي','2026 ضغطت عليك مادياً. السنة الجاية نخلي الفلوس تمشي بخطة، مو بالصدفة.'],
+  ['ما عندي وقت لشي','ضيق الوقت','2026 كانت كلها ركض وما لحقت. السنة الجاية نختار أشياء أقل، ونخلصها.'],
+  ['الشغل','ضغط العمل','الشغل أخذ منك كثير في 2026. السنة الجاية لازم يبقى شي لك أنت.'],
+  ['الدراسة','ضغط الدراسة','الدراسة تعبتك في 2026. السنة الجاية نخفف الضغط بخطوات صغيرة وثابتة.'],
+  ['نفسيتي وطاقتي','الإرهاق النفسي وقلة الطاقة','2026 كانت ثقيلة عليك. عشان كذا خطتك تبدأ خفيفة، وبدون لوم للنفس.'],
+  ['أحس إني واقف مكاني','الشعور بأنني لا أتقدم','حسيت إنك واقف في 2026. اللي يحركك خطوة صغيرة وواضحة، مو حماس كبير.']]},
+ {k:'goal',q:'لو يتغير شي واحد في 2027، ماذا تختار؟',o:[
+  ['دخلي يزيد','زيادة دخلي','أزيد دخلي','اكتب 3 أشياء تعرف تسويها والناس تدفع عليها، واختر واحد.'],
+  ['ألقى شغل أفضل','الحصول على عمل أفضل','ألقى شغل أفضل','افتح 3 إعلانات لوظيفة تحبها، واكتب المهارة اللي تتكرر فيها.'],
+  ['أتعلم مهارة أو لغة','تعلم مهارة أو لغة جديدة','أتعلم شي جديد','اختر مهارة وحدة بس، وشوف أول درس فيها.'],
+  ['صحتي وجسمي','تحسين صحتي ولياقتي','أهتم بصحتي','امشِ 15 دقيقة، وحدد الآن أي ساعة تمشي بكرا.'],
+  ['أبدأ مشروعي','بدء مشروعي الخاص','أبدأ مشروعي','اكتب فكرتك بجملة وحدة، وأرسلها لشخص ممكن يشتري منك واسأله رأيه.'],
+  ['وقت أكثر لأهلي ولنفسي','تخصيص وقت أكبر لعائلتي ولنفسي','وقت أكثر لأهلي ولنفسي','اختر ساعة ثابتة في الأسبوع بدون جوال، وخبّر أهلك عنها.']]},
+ {k:'block',q:'وما الشي اللي يوقفك كل مرة؟',o:[
+  ['أبدأ وما أكمّل','أبدأ بحماس ثم أتوقف','ممنوع تفوّت مرتين ورا بعض. إذا راح عليك يوم عادي، بس اليوم اللي بعده ترجع ولو 5 دقايق.'],
+  ['ما أعرف من وين أبدأ','لا أعرف من أين أبدأ','خطوة وحدة قدامك وبس. لا تفكر في الخطوة الثانية قبل ما تخلص الأولى.'],
+  ['ما عندي وقت','لا أجد وقتاً','الموعد قبل الهدف. حط ساعة هدفك في التقويم مثل موعد الدكتور، والباقي يترتب حولها.'],
+  ['أخاف أفشل','الخوف من الفشل','ابدأ بنسخة مو مرتبة. هدفك في أول شهر تجرّب، مو تنجح.'],
+  ['ما معي فلوس كافية','قلة المال','ابدأ بالمجاني. أول 30 يوم لا تدفع على هدفك أي شي، بس وقت.']]},
+ {k:'hours',q:'كم ساعة في الأسبوع تقدر تعطي هدفك؟',o:[
+  ['ساعة وحدة','ساعة واحدة',1],['3 ساعات','3 ساعات',3],['5 ساعات','5 ساعات',5],['10 ساعات أو أكثر','10 ساعات أو أكثر',10]]},
+ {k:'stop',q:'ما العادة اللي لازم تتركها في 2026؟',o:[
+  ['السكرول بلا هدف','التصفح بلا هدف','السكرول بلا هدف'],
+  ['السهر','السهر','السهر بلا سبب'],
+  ['التأجيل','التأجيل','كلمة "بكرا أسويها"'],
+  ['الصرف بلا حساب','الإنفاق بلا حساب','الصرف بلا حساب'],
+  ['أقول نعم لكل الناس','الموافقة على كل ما يُطلب مني','قول نعم لكل الناس'],
+  ['أقارن نفسي بغيري','مقارنة نفسي بالآخرين','مقارنة نفسي بغيري']]},
+ {k:'dream',q:'آخر سؤال وأهم واحد: في نهاية 2027، ماذا تريد أن تقول عن نفسك؟',text:1,long:1,opt:1,max:200,ph:'مثلاً: تركت وظيفتي وفتحت محلي'}
+];
+const KEY='plan2027';let a={},i=0,blob=null,url='';
+try{a=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+const pick=k=>Q.find(q=>q.k===k).o[a[k]];
+const full=()=>Q.every(q=>q.opt||(q.text?a[q.k]:q.o[a[q.k]]));
+function show(id){for(const s of ['intro','ask','done'])$(s).hidden=s!==id;$('app').classList.toggle('asking',id==='ask');scrollTo(0,0)}
+function fill(n){document.documentElement.style.setProperty('--p',n+'%')}
+function ask(){
+ const q=Q[i];show('ask');fill(12+i/Q.length*76);
+ $('count').textContent='سؤال '+(i+1)+' من '+Q.length;$('q').textContent=q.q;
+ $('opts').replaceChildren();$('textbox').replaceChildren();$('next').hidden=!q.text;
+ if(q.text){
+  const f=document.createElement(q.long?'textarea':'input');f.id='field';f.maxLength=q.max;f.placeholder=q.ph;f.value=a[q.k]||'';f.setAttribute('aria-labelledby','q');if(q.long)f.rows=3;else f.autocomplete='given-name';
+  const sync=()=>{a[q.k]=f.value.trim();save();$('next').disabled=!q.opt&&!a[q.k];$('next').style.opacity=$('next').disabled?.4:1;$('next').textContent=i<Q.length-1?'التالي':a[q.k]?'اعرض خطتي':'تخطَّ واعرض خطتي'};
+  f.oninput=sync;f.onkeydown=e=>{if(e.key==='Enter'&&!q.long&&!$('next').disabled)go()};$('textbox').append(f);sync();
+ }else q.o.forEach((o,n)=>{const b=document.createElement('button');b.type='button';b.textContent=o[0];b.setAttribute('aria-pressed',a[q.k]===n);b.onclick=()=>{a[q.k]=n;save();go()};$('opts').append(b)});
+ const s=$('ask');s.classList.remove('in');void s.offsetWidth;s.classList.add('in');$('q').focus({preventScroll:true});
+}
+function go(){if(++i<Q.length)ask();else result()}
+function wrap(c,t,w){const out=[];let l='';for(const x of t.split(/\s+/)){const n=l?l+' '+x:x;if(l&&c.measureText(n).width>w){out.push(l);l=x}else l=n}out.push(l);return out}
+async function draw(){
+ try{await Promise.all([document.fonts.load('700 80px Readex','خطة 2027'),document.fonts.load('400 40px Readex','خطة 2027')])}catch(e){}
+ const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const c=cv.getContext('2d'),R=980,W=880;
+ const font=(w,s)=>c.font=w+' '+s+'px Readex,Tahoma,sans-serif';
+ c.fillStyle='#0D0F12';c.fillRect(0,0,1080,1920);c.fillStyle='#B7FF2A';c.fillRect(0,0,1080,760);
+ c.direction='rtl';c.textAlign='right';c.fillStyle='#0D0F12';
+ let s=84;const t='خطة '+a.name;do font(700,s);while(c.measureText(t).width>W&&(s-=4)>30);c.fillText(t,R,330);
+ c.direction='ltr';c.textAlign='center';s=440;do font(700,s);while(c.measureText('2027').width>940&&(s-=6));c.fillText('2027',540,690);
+ c.direction='rtl';c.textAlign='right';let y=860;
+ for(const [h,v] of [['هدفي',pick('goal')[2]],['أتركه في 2026',pick('stop')[2]],['أول خطوة',pick('goal')[3]]]){
+  font(400,36);c.fillStyle='#9BA0A6';c.fillText(h,R,y);y+=78;
+  const big=h==='أول خطوة'?42:56;font(big>50?700:400,big);c.fillStyle='#F4F4F1';for(const l of wrap(c,v,W)){c.fillText(l,R,y);y+=big*1.45}y+=34}
+ const n=pick('hours')[2];y=Math.max(y,1490);
+ font(700,50);c.fillStyle='#B7FF2A';c.fillText(n*52+(n===10?' ساعة وأكثر':' ساعة')+' لهدفي في 2027',R,y+10);
+ c.direction='ltr';c.textAlign='left';font(400,34);c.fillStyle='#9BA0A6';c.fillText('@itsmustafa.al',100,y+90);
+ return new Promise(r=>cv.toBlob(b=>r([b,cv.toDataURL('image/png')]),'image/png'));
+}
+function prompt(){
+ return `أنت مدرب شخصي عملي وصريح. ساعدني في وضع خطة لسنة 2027.
+
+معلومات عني:
+- اسمي: ${a.name}
+- أكثر ما أتعبني في 2026: ${pick('tired')[1]}
+- هدفي الأول في 2027: ${pick('goal')[1]}
+- ما يوقفني عادةً: ${pick('block')[1]}
+- الوقت المتاح لهدفي: ${pick('hours')[1]} في الأسبوع
+- العادة التي أريد تركها: ${pick('stop')[1]}${a.dream?`\n- ما أريد أن أقوله عن نفسي في آخر 2027: "${a.dream}"`:''}
+
+المطلوب:
+1. اسألني أولاً 3 أسئلة قصيرة، سؤالاً واحداً في كل مرة، حتى تفهم وضعي. انتظر إجابتي قبل أن تكمل.
+2. حوّل هدفي إلى رقم أو نتيجة واضحة أستطيع قياسها.
+3. اكتب لي خطة شهراً بشهر من الآن حتى آخر 2027، ولكل شهر نتيجة واحدة فقط.
+4. اكتب أول أسبوع يوماً بيوم، بخطوات تناسب الوقت المتاح لي.
+5. أخبرني متى سأتوقف على الأغلب بناءً على ما يوقفني عادةً، وماذا أفعل وقتها.
+
+كن واقعياً، ولا تجاملني. إذا كان هدفي أكبر من وقتي فقل لي ذلك واقترح بديلاً. اكتب بالعربية وبجمل قصيرة.`}
+async function result(){
+ i=Q.length;fill(100);show('done');$('hello').textContent=a.name+'، هذي خطتك';$('empathy').textContent=pick('tired')[2];$('rule').textContent=pick('block')[2];$('prompt').value=prompt();$('hello').focus({preventScroll:true});
+ [blob,url]=await draw();$('card').src=url;$('card').alt=`بطاقة 2027: هدفي ${pick('goal')[2]}، أول خطوة: ${pick('goal')[3]}`;
+}
+$('start').onclick=()=>{i=0;ask()};
+$('next').onclick=go;
+$('back').onclick=()=>{if(i){i--;ask()}else{fill(100);show('intro')}};
+$('again').onclick=()=>{a={};save();i=0;ask()};
+const flash=(b,t)=>{b.dataset.t??=b.textContent;b.textContent=t;clearTimeout(b.t);b.t=setTimeout(()=>b.textContent=b.dataset.t,2600)};
+$('share').onclick=async()=>{
+ if(!blob)return;const f=new File([blob],'plan-2027.png',{type:'image/png'});
+ if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+ if(/Instagram|FBAN|FBAV/.test(navigator.userAgent)){flash($('share'),'خذ سكرين شوت للبطاقة');return}
+ const l=document.createElement('a');l.href=url;l.download='plan-2027.png';l.click();flash($('share'),'تم حفظ الصورة');
+};
+$('copy').onclick=async()=>{
+ const p=$('prompt');let ok=false;try{await navigator.clipboard.writeText(p.value);ok=true}catch(e){p.focus();p.select();p.setSelectionRange(0,p.value.length);try{ok=document.execCommand('copy')}catch(e){}}
+ flash($('copy'),ok?'تم النسخ، الصقه في ChatGPT':'اضغط مطوّل على النص وانسخه');
+};
+fill(100);if(full())result();
+}
+</script>
+</body>
+</html>
